@@ -1,0 +1,184 @@
+﻿==============================================================
+  SOUNDLUDU  -  versao beta
+  Toque musicas e efeitos no seu microfone com teclas de atalho
+==============================================================
+
+Obrigado por testar! Leva uns 10 minutos. No fim, use o botao
+"Enviar feedback" dentro do app e mande o texto pra quem te
+passou o SoundLudu.
+
+
+--------------------------------------------------------------
+1. O QUE VOCE PRECISA
+--------------------------------------------------------------
+- Windows 10 ou 11.
+- Microsoft Edge (ja vem no Windows) ou Google Chrome.
+- UM destes dois programas de audio virtual:
+    A) Voicemeeter Banana  -> se voce ja usa (comum em streamers)
+    B) VB-Audio Virtual Cable (VB-Cable) -> mais simples
+  Se voce nao tem nenhum, instale o VB-Cable (gratis):
+  https://vb-audio.com/Cable/  e reinicie o PC depois.
+
+
+--------------------------------------------------------------
+2. COMO ABRIR
+--------------------------------------------------------------
+PRIMEIRA VEZ (instalar):
+1. De dois cliques em "SoundLudu.bat".
+2. Se aparecer "O Windows protegeu o computador", clique em
+   "Mais informacoes" > "Executar assim mesmo". (Aparece porque
+   o arquivo veio da internet e nao tem assinatura digital.)
+3. O instalador cria o atalho "SoundLudu" (com a logo) na sua
+   area de trabalho e no Menu Iniciar, e ja abre o app.
+4. Na primeira vez ele pede acesso ao microfone: clique em
+   "Permitir". Isso so serve pra ele enxergar o Voicemeeter /
+   VB-Cable na lista de dispositivos.
+
+DEPOIS DISSO: abra sempre pelo atalho "SoundLudu" da area de
+trabalho. Voce nao precisa mais do .bat.
+
+Para fechar: feche a janela. O SoundLudu se desliga sozinho
+cerca de 1 minuto depois.
+
+
+--------------------------------------------------------------
+2.1 ATUALIZACOES
+--------------------------------------------------------------
+Quando sair uma versao nova, aparece uma faixa no topo do app:
+"Nova versao disponivel". Clique em "Atualizar agora".
+O app baixa a versao nova, reinicia sozinho em poucos segundos
+e mantem seus sons, atalhos e configuracoes.
+Nao precisa baixar nem instalar nada de novo.
+As atualizacoes vem somente de:
+   https://github.com/Luduvicu/soundludu
+Cada arquivo baixado e conferido (hash SHA-256) antes de ser
+instalado.
+
+
+--------------------------------------------------------------
+3A. CONFIGURACAO COM VOICEMEETER BANANA
+--------------------------------------------------------------
+Abra o Voicemeeter ANTES do SoundLudu.
+
+No Voicemeeter:
+  1. HARDWARE INPUT 1 = seu microfone de verdade, com B1 ligado.
+  2. A1 (canto superior direito) = seu fone/headset.
+  3. Faixa "VOICEMEETER AUX" (no meio): ligue B1 e A1.
+       B1 = os outros ouvem os sons
+       A1 = voce ouve os sons no fone
+  4. Faixa "VOICEMEETER VAIO" (audio do Windows/jogo): deixe
+     so A1 ligado, assim a musica do jogo nao vaza no seu mic.
+
+No SoundLudu:
+  5. Em "Configuracao do PC" clique em "Voicemeeter".
+     A saida vai virar "Voicemeeter AUX Input" sozinha.
+  6. Deixe "Monitorar sons" e "Mixar meu microfone" DESLIGADOS
+     (o Voicemeeter ja faz isso; ligado, voce ouve em dobro).
+
+No Discord / FiveM / OBS:
+  7. Microfone (entrada) = "Voicemeeter Out B1".
+
+
+--------------------------------------------------------------
+3B. CONFIGURACAO COM VB-CABLE
+--------------------------------------------------------------
+No SoundLudu:
+  1. Em "Configuracao do PC" clique em "VB-Cable".
+     A saida vai virar "CABLE Input" sozinha.
+  2. Ligue "Mixar meu microfone" e escolha seu microfone de
+     verdade na lista. Assim sua voz vai junto com os sons.
+  3. Ligue "Monitorar sons" pra ouvir os sons no seu fone.
+
+No Discord / FiveM / OBS:
+  4. Microfone (entrada) = "CABLE Output".
+
+
+--------------------------------------------------------------
+4. ADICIONAR SONS E ATALHOS
+--------------------------------------------------------------
+- Arraste arquivos de audio (MP3, WAV, OGG, M4A...) pra janela,
+  ou clique em "+ Adicionar audios".
+- Clique em "+ Atalho" num som e aperte a tecla que quiser.
+    Esc = cancela    Backspace = apaga o atalho
+- Botao direito em "Parar tudo" define um atalho pra parar
+  todos os sons.
+- Quando aparece "global" no som, o atalho funciona mesmo com o
+  jogo aberto na frente.
+- A tecla escolhida fica RESERVADA pro SoundLudu enquanto ele
+  estiver aberto (ela para de funcionar em outros programas).
+  Por isso prefira o teclado numerico (Num 1, Num 2...) ou
+  combinacoes como Ctrl+Shift+1.
+- Se aparecer "em uso por outro app", outro programa (Discord,
+  OBS...) ja usa essa tecla. Escolha outra.
+- Cada som tem volume proprio. Na lateral tem o volume geral.
+- Seus sons ficam salvos no seu PC. Nada e enviado pra internet.
+
+
+--------------------------------------------------------------
+5. O QUE TESTAR (checklist)
+--------------------------------------------------------------
+[ ] O .bat instala e cria o atalho com a logo na area de trabalho
+[ ] O app abre pelo atalho da area de trabalho
+[ ] Consigo adicionar 3 ou mais sons
+[ ] Os sons tocam (voce ouve no fone)
+[ ] Um amigo no Discord/jogo ouve os sons pelo seu microfone
+[ ] Sua voz continua saindo normal ao mesmo tempo
+[ ] Os atalhos funcionam com o jogo/Discord em primeiro plano
+[ ] O volume de cada som funciona
+[ ] Fechei e abri de novo: os sons e atalhos continuam la
+
+
+--------------------------------------------------------------
+6. MANDAR O FEEDBACK
+--------------------------------------------------------------
+1. Clique em "Enviar feedback" (canto inferior direito).
+2. De uma nota, marque o que funcionou e escreva o que achou.
+3. Clique em "Copiar feedback" e cole no Discord/WhatsApp de
+   quem te mandou o app.
+O texto ja inclui um diagnostico (qual saida voce usou, quais
+dispositivos foram encontrados) pra ajudar a achar problemas.
+Ele NAO inclui seus audios nem nada pessoal.
+
+
+--------------------------------------------------------------
+7. PROBLEMAS COMUNS
+--------------------------------------------------------------
+* Nao aparece Voicemeeter / CABLE na lista
+  -> Abra o Voicemeeter antes, clique em "Liberar acesso" na
+     lateral, ou feche e abra o SoundLudu de novo.
+
+* Os outros nao ouvem os sons
+  -> Confira o microfone no Discord/jogo:
+     Voicemeeter = "Voicemeeter Out B1"
+     VB-Cable    = "CABLE Output"
+  -> No Voicemeeter, confira se o B1 da faixa AUX esta ligado.
+
+* Os outros nao ouvem minha voz (VB-Cable)
+  -> Ligue "Mixar meu microfone" e escolha o microfone certo.
+
+* Eu ouco os sons em dobro / com eco
+  -> Com Voicemeeter, desligue "Monitorar sons" no SoundLudu.
+
+* O atalho nao funciona dentro do jogo
+  -> Veja se aparece "global" no som. Alguns jogos em tela
+     cheia exclusiva bloqueiam atalhos: tente modo janela sem
+     borda.
+
+* O antivirus reclamou
+  -> O .bat cria um pequeno servidor local (so no seu PC) pra
+     receber as teclas de atalho. Isso as vezes assusta
+     antivirus. Se preferir, nao rode e avise quem te mandou.
+
+* Deu erro ao abrir
+  -> Tire um print e mande. Tem um log em:
+     %LOCALAPPDATA%\SoundLuduTeste\log.txt
+
+
+--------------------------------------------------------------
+8. REMOVER
+--------------------------------------------------------------
+Feche o SoundLudu, apague o atalho "SoundLudu" da area de
+trabalho e apague a pasta:
+   %LOCALAPPDATA%\SoundLuduTeste
+(cole esse caminho na barra do Explorador de Arquivos)
+Isso apaga o app, os sons salvos e as configuracoes.

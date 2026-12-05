@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoundLudu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20256%20256%22%20width%3D%22256%22%20height%3D%22256%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232a2d35%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23111216%22/%3E%3C/linearGradient%3E%20%3CradialGradient%20id%3D%22pad%22%20cx%3D%22.38%22%20cy%3D%22.3%22%20r%3D%22.85%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ff7a63%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23ff4433%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9261a%22/%3E%3C/radialGradient%3E%20%3C/defs%3E%20%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22240%22%20height%3D%22240%22%20rx%3D%2258%22%20fill%3D%22url%28%23bg%29%22/%3E%20%3Crect%20x%3D%229.5%22%20y%3D%229.5%22%20width%3D%22237%22%20height%3D%22237%22%20rx%3D%2256.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.08%22%20stroke-width%3D%223%22/%3E%20%3Ccircle%20cx%3D%22128%22%20cy%3D%22134%22%20r%3D%2282%22%20fill%3D%22%23000%22%20opacity%3D%22.35%22/%3E%20%3Ccircle%20cx%3D%22128%22%20cy%3D%22128%22%20r%3D%2282%22%20fill%3D%22url%28%23pad%29%22/%3E%20%3Ccircle%20cx%3D%22128%22%20cy%3D%22128%22%20r%3D%2280%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.18%22%20stroke-width%3D%223%22/%3E%20%3Cg%20fill%3D%22%23fff%22%3E%20%3Crect%20x%3D%2273%22%20y%3D%22108%22%20width%3D%2216%22%20height%3D%2240%22%20rx%3D%228%22/%3E%20%3Crect%20x%3D%2298%22%20y%3D%2288%22%20width%3D%2216%22%20height%3D%2280%22%20rx%3D%228%22/%3E%20%3Crect%20x%3D%22120%22%20y%3D%2270%22%20width%3D%2216%22%20height%3D%22116%22%20rx%3D%228%22/%3E%20%3Crect%20x%3D%22142%22%20y%3D%2288%22%20width%3D%2216%22%20height%3D%2280%22%20rx%3D%228%22/%3E%20%3Crect%20x%3D%22167%22%20y%3D%22108%22%20width%3D%2216%22%20height%3D%2240%22%20rx%3D%228%22/%3E%20%3C/g%3E%20%3C/svg%3E">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["shortcuts"]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pro audio utility for streamers — calm, dense, exact; loud only when a pad fires
+   IDEA: a hardware sampler / broadcast cart machine: rubber pads, a red ON AIR lamp, a rack status strip
+   PICTURE: the pad bank itself; each pad lights and fills as it plays
+   COLOUR and TYPE: graphite rack + warm paper in light, one signal red; Archivo for names, Inter for controls
+   LAYOUT: routing rack at left, pad bank right, status strip at the foot; stacks under 860px */
+:root{color-scheme:light dark;--bg:light-dark(#f3f2ee,#0f1013);--side:light-dark(#e8e6df,#16171b);--panel:light-dark(#ffffff,#1d1f25);--pad:light-dark(#ffffff,#1f2228);--ink:light-dark(#16171b,#eceae4);--mute:light-dark(#5f6168,#9799a1);--line:light-dark(#d5d3cb,#2b2e36);--red:#ff4433;--redsoft:light-dark(#ffe2dd,#3b1d1a);--ok:light-dark(#0b7a5c,#45d3a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (max-width:860px){body{display:block;height:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+aside{background:var(--side);border-right:1px solid var(--line);overflow-y:auto;padding:18px 18px 28px;display:grid;gap:18px;align-content:start}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{flex:none;width:30px;height:30px}
+.lamp{width:9px;height:9px;border-radius:50%;background:var(--line);transition:background .12s,box-shadow .12s;flex:none}
+.lamp.on{background:var(--red);box-shadow:0 0 0 4px var(--redsoft),0 0 16px var(--red)}
+h1{font:800 22px/1.05 Archivo,Inter,sans-serif;margin:0;letter-spacing:-.01em}
+.ver{margin-left:auto;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.sec{display:grid;gap:10px}
+.sec>h2{font:600 12px/1 Inter,sans-serif;color:var(--mute);margin:4px 0 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}
+.lbl{font-size:12px;color:var(--mute);margin:0 0 -4px}
+select,.inp{width:100%;min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:15px}
+.row{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.2em;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.row output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red);height:26px;margin:0}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:14px}
+.sw{position:relative;width:40px;height:22px;flex:none;appearance:none;border-radius:11px;background:var(--line);cursor:pointer;transition:background .15s;margin:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw:checked{background:var(--red)}.sw:checked::after{transform:translateX(18px)}
+.note{font-size:12px;color:var(--mute);margin:0;line-height:1.45}
+.note.ok{color:var(--ok)}.note.warn{color:var(--red)}
+.link{background:none;border:0;padding:0;color:var(--red);font-weight:600;text-decoration:underline;font-size:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:none;border-radius:7px;min-height:34px;font-size:12px;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+</style>
+<aside aria-label="Roteamento de áudio">
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="30" height="30" class="logo" aria-hidden="true">
+  <defs>
+    <linearGradient id="lgbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2d35"/><stop offset="1" stop-color="#111216"/></linearGradient>
+    <radialGradient id="lgpad" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#ff7a63"/><stop offset=".55" stop-color="#ff4433"/><stop offset="1" stop-color="#c9261a"/></radialGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#lgbg)"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="56.5" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="3"/>
+  <circle cx="128" cy="134" r="82" fill="#000" opacity=".35"/>
+  <circle cx="128" cy="128" r="82" fill="url(#lgpad)"/>
+  <circle cx="128" cy="128" r="80" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>
+  <g fill="#fff">
+    <rect x="73"  y="108" width="16" height="40"  rx="8"/>
+    <rect x="98"  y="88"  width="16" height="80"  rx="8"/>
+    <rect x="120" y="70"  width="16" height="116" rx="8"/>
+    <rect x="142" y="88"  width="16" height="80"  rx="8"/>
+    <rect x="167" y="108" width="16" height="40"  rx="8"/>
+  </g>
+</svg><h1>SoundLudu</h1><span class="lamp" id="lamp" title="Tocando"></span><span class="ver" id="ver"></span></div>
+
+  <div class="sec">
+    <h2>Configuração do PC</h2>
+    <div class="seg" role="group" aria-label="Tipo de configuração">
+      <button data-mode="vm">Voicemeeter</button><button data-mode="cable">VB-Cable</button><button data-mode="outro">Outro</button>
+    </div>
+    <p class="note" id="modeNote"></p>
+  </div>
+
+  <div class="sec">
+    <h2>Saída dos sons</h2>
+    <div class="box">
+      <select id="outSel" aria-label="Dispositivo de saída"></select>
+      <div class="row"><span>Volume</span><input type="range" id="outVol" min="0" max="200"><output id="outVolO"></output></div>
+      <p class="note" id="outNote"></p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Ouvir no meu fone</h2>
+    <div class="box">
+      <label class="tog">Monitorar sons <input type="checkbox" class="sw" id="monOn"></label>
+      <div class="row"><span>Volume</span><input type="range" id="monVol" min="0" max="200"><output id="monVolO"></output></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Minha voz</h2>
+    <div class="box">
+      <label class="tog">Mixar meu microfone <input type="checkbox" class="sw" id="micOn"></label>
+      <select id="micSel" aria-label="Microfone real"></select>
+      <div class="row"><span>Volume</span><input type="range" id="micVol" min="0" max="200"><output id="micVolO"></output></div>
+      <p class="note" id="micNote"></p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Reprodução</h2>
+    <div class="box">
+      <label class="tog">Tocar vários juntos <input type="checkbox" class="sw" id="overlap"></label>
+      <p class="note">Desligado: um som novo corta o anterior.</p>
+    </div>
+    <p class="note" id="permNote"></p>
+  </div>
+</aside>
+
+<style>
+main{overflow-y:auto;display:flex;flex-direction:column}
+.bar{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px clamp(16px,2.4vw,28px);app-region:drag}
+.bar *{app-region:no-drag}
+.bar h2{font:800 20px/1.1 Archivo,sans-serif;margin:0 auto 0 0;app-region:drag}
+.search{min-height:40px;width:220px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:16px}
+.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn:hover{border-color:var(--mute)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.kb{display:inline-flex;align-items:center;min-height:26px;padding:0 8px;border-radius:7px;border:1px solid var(--line);background:var(--bg);font:600 12px/1 Inter,sans-serif;color:var(--ink);white-space:nowrap}
+.kb:empty{display:none}
+.kb.rec{border-color:var(--red);color:var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.45}}
+</style>
+<main>
+<style>
+.upd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--ink);color:var(--bg);padding:10px clamp(16px,2.4vw,28px)}
+.upd p{margin:0;flex:1 1 260px;font-size:14px}.upd b{font-weight:700}
+.upd small{display:block;opacity:.75;font-size:12px}
+.upd .btn{border-color:transparent;min-height:36px}
+.upd .ghost{background:transparent;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 40%,transparent)}
+</style>
+  <div class="upd" id="upd" hidden><p><b id="updTitle"></b><small id="updNotes"></small></p><button class="btn red" id="updGo">Atualizar agora</button><button class="btn ghost" id="updLater">Depois</button></div>
+  <div class="bar">
+    <h2>Sons</h2>
+    <input class="search" id="q" type="search" placeholder="Buscar som…" aria-label="Buscar som">
+    <button class="btn" id="stopAll" title="Clique: parar tudo · Botão direito: definir atalho">■ Parar tudo <span class="kb" id="stopKeyLbl"></span></button>
+    <button class="btn red" id="addBtn">+ Adicionar áudios</button>
+    <input type="file" id="file" accept="audio/*" multiple hidden>
+  </div>
+
+<style>
+.bank{padding:18px clamp(16px,2.4vw,28px) 32px;flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pad{position:relative;overflow:hidden;background:var(--pad);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px;box-shadow:0 1px 0 rgba(0,0,0,.04),inset 0 -3px 0 rgba(0,0,0,.06);transition:transform .08s,border-color .15s}
+.pad.playing{border-color:var(--red)}
+.pad.hit{transform:scale(.975)}
+.fill{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--red);pointer-events:none}
+.pad.playing .glow{opacity:1}
+.glow{position:absolute;inset:0;background:var(--redsoft);opacity:0;transition:opacity .15s;pointer-events:none}
+.pad>*:not(.fill):not(.glow){position:relative}
+.top{display:flex;gap:10px;align-items:center}
+.play{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:15px;display:grid;place-items:center}
+.pad.playing .play{background:var(--red);color:#fff}
+.pname{flex:1;font:600 16px/1.2 Archivo,Inter,sans-serif;border:1px solid transparent;background:none;padding:6px 6px;border-radius:7px;text-overflow:ellipsis}
+.pname:hover,.pname:focus{background:var(--bg);border-color:var(--line)}
+.meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);flex-wrap:wrap}
+.meta .kb{cursor:pointer;min-height:30px}
+.meta .kb.unset{border-style:dashed;color:var(--mute)}
+.tag{font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.tag.g{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.tag.w{color:var(--red);background:var(--redsoft)}
+.dur{margin-left:auto;font-variant-numeric:tabular-nums}
+.vol{display:grid;grid-template-columns:auto minmax(0,1fr) 2.8em auto;gap:8px;align-items:center;font-size:12px;color:var(--mute)}
+.vol output{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.del{background:none;border:1px solid transparent;color:var(--mute);font-size:12px;min-height:30px;min-width:30px;border-radius:7px;padding:0 6px}
+.del:hover{border-color:var(--line)}
+.del.confirm{color:#fff;background:var(--red);font-weight:700}
+.drop{border:2px dashed var(--line);background:transparent;border-radius:14px;min-height:150px;display:grid;place-items:center;text-align:center;color:var(--mute);padding:16px;font-weight:600}
+.drop:hover{border-color:var(--red);color:var(--ink)}
+.drop b{display:block;font:800 30px/1 Archivo,sans-serif;color:var(--red);margin-bottom:6px}
+body.dragging .drop{border-color:var(--red);background:var(--redsoft)}
+.empty{max-width:520px;margin:6vh auto 20px;text-align:center}
+.empty h3{font:800 32px/1.08 Archivo,sans-serif;margin:0 0 10px;text-wrap:balance}
+.empty p{color:var(--mute);margin:0 0 18px;font-size:16px}
+.empty .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+</style>
+  <section class="bank" aria-label="Banco de sons">
+    <div class="empty" id="empty" hidden>
+      <h3>Seu banco de sons está vazio</h3>
+      <p>Arraste músicas e efeitos do computador para cá. Depois escolha uma tecla para cada som.</p>
+      <div class="btns"><button class="btn red" id="emptyAdd">+ Adicionar áudios</button><button class="btn" data-open="help">Como configurar</button></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<style>
+footer{grid-column:1/-1;border-top:1px solid var(--line);background:var(--side);display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 18px;font-size:12px;color:var(--mute)}
+footer .st{display:flex;align-items:center;gap:6px;white-space:nowrap}
+footer .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+footer .dot.ok{background:var(--ok)}footer .dot.warn{background:var(--red)}
+footer .sp{margin-left:auto}
+footer button{background:none;border:1px solid var(--line);border-radius:8px;min-height:32px;padding:0 12px;font-weight:600;font-size:12px}
+footer button.red{border-color:var(--red);color:var(--red)}
+</style>
+<footer>
+  <span class="st"><span class="dot" id="dOut"></span><span id="sOut"></span></span>
+  <span class="st"><span class="dot" id="dKeys"></span><span id="sKeys"></span></span>
+  <span class="st" id="sCount"></span>
+  <span class="sp"></span>
+  <button data-open="help">Ajuda</button>
+  <button class="red" data-open="fb">Enviar feedback</button>
+</footer>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:0;width:min(640px,94vw);max-height:88vh}
+dialog::backdrop{background:rgba(10,10,12,.55)}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h3{font:800 20px/1.1 Archivo,sans-serif;margin:0}
+.x{background:none;border:0;font-size:22px;width:40px;height:40px;border-radius:8px;color:var(--mute)}
+.db{padding:16px 20px 20px;overflow-y:auto;display:grid;gap:14px}
+.db ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.db code{background:var(--bg);border:1px solid var(--line);padding:0 5px;border-radius:5px;font-size:13px}
+.tabs{display:flex;gap:6px}
+.tabs button{border:1px solid var(--line);background:var(--bg);border-radius:9px;min-height:36px;padding:0 14px;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stars{display:flex;gap:6px}
+.stars button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.stars button.on{background:var(--red);border-color:var(--red);color:#fff}
+.checks{display:grid;gap:8px}
+.checks label{display:flex;gap:10px;align-items:center;font-size:14px}
+.checks input{width:18px;height:18px;accent-color:var(--red)}
+textarea{width:100%;min-height:110px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:10px;font-size:15px;resize:vertical}
+.out{font:12px/1.45 ui-monospace,Consolas,monospace;min-height:150px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<dialog id="help">
+  <div class="dh"><h3>Como configurar</h3><button class="x" aria-label="Fechar" data-close>×</button></div>
+  <div class="db">
+    <div class="tabs" role="tablist"><button role="tab" data-tab="vm" aria-selected="true">Voicemeeter Banana</button><button role="tab" data-tab="cable" aria-selected="false">VB-Cable</button></div>
+    <div data-pane="vm">
+      <ol>
+        <li>No Voicemeeter, em <b>Hardware Input 1</b>, escolha seu microfone e ligue <b>B1</b>.</li>
+        <li>Em <b>A1</b> (canto superior direito), escolha seu fone.</li>
+        <li>Aqui, em Configuração do PC, escolha <b>Voicemeeter</b>. A saída vira <code>Voicemeeter AUX Input</code>.</li>
+        <li>Na faixa <b>Voicemeeter AUX</b>, ligue <b>B1</b> (os outros ouvem) e <b>A1</b> (você ouve).</li>
+        <li>No Discord, FiveM ou OBS, microfone = <code>Voicemeeter Out B1</code>.</li>
+        <li>Deixe “Monitorar sons” e “Mixar meu microfone” desligados: o Voicemeeter já faz isso.</li>
+      </ol>
+    </div>
+    <div data-pane="cable" hidden>
+      <ol>
+        <li>Instale o VB-Audio Virtual Cable e reinicie o PC.</li>
+        <li>Aqui, em Configuração do PC, escolha <b>VB-Cable</b>. A saída vira <code>CABLE Input</code>.</li>
+        <li>Ligue <b>Mixar meu microfone</b> e escolha seu microfone real, para sua voz ir junto.</li>
+        <li>Ligue <b>Monitorar sons</b> para ouvir no fone.</li>
+        <li>No Discord, FiveM ou OBS, microfone = <code>CABLE Output</code>.</li>
+      </ol>
+    </div>
+    <p class="note"><b>Atalhos:</b> clique na tecla de um som e aperte a tecla desejada (Esc cancela, Backspace apaga). Eles funcionam com o jogo aberto quando aparece “global”. A tecla escolhida fica reservada para o SoundLudu enquanto ele estiver aberto, então prefira o teclado numérico ou combinações como <code>Ctrl+Shift+1</code>.</p>
+  </div>
+</dialog>
+
+<dialog id="fb">
+  <div class="dh"><h3>Feedback do teste</h3><button class="x" aria-label="Fechar" data-close>×</button></div>
+  <div class="db">
+    <input class="inp" id="fbName" placeholder="Seu nome ou nick" aria-label="Seu nome">
+    <div><p class="lbl" style="margin-bottom:6px">Nota geral</p><div class="stars" id="stars"></div></div>
+    <div class="checks" id="fbChecks">
+      <label><input type="checkbox" value="Os sons tocam no app">Os sons tocam no app</label>
+      <label><input type="checkbox" value="Os outros ouvem no Discord/jogo">Os outros ouvem no Discord/jogo</label>
+      <label><input type="checkbox" value="Minha voz continua saindo normal">Minha voz continua saindo normal</label>
+      <label><input type="checkbox" value="Atalhos funcionam com o jogo aberto">Atalhos funcionam com o jogo aberto</label>
+      <label><input type="checkbox" value="Volumes funcionam bem">Volumes funcionam bem</label>
+    </div>
+    <textarea id="fbText" placeholder="O que deu errado, o que achou confuso, o que faltou…" aria-label="Comentários"></textarea>
+    <div class="acts"><button class="btn red" id="fbCopy">Copiar feedback</button><button class="btn" id="fbSave">Salvar .txt</button><span class="note" id="fbMsg"></span></div>
+    <textarea class="out" id="fbOut" readonly aria-label="Texto do feedback"></textarea>
+    <p class="note">Cole o texto no Discord ou WhatsApp de quem te mandou o app.</p>
+  </div>
+</dialog>
+
+<script>
+{
+const VERSION='0.10.0';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const grid=$('#grid'),fileIn=$('#file');
+const S={mode:'',outId:'',micId:'',outVol:100,micOn:false,micVol:100,monOn:false,monVol:60,overlap:false,stopKey:null};
+let sounds=[];const playing=new Map();
+let recording=null,desktop=null,globals=new Set(),query='',devs=[];
+const helper={on:false,fails:0};
+$('#ver').textContent='v'+VERSION+' beta';
+
+/* ---------- storage ---------- */
+let dbp=null;
+function db(){if(!dbp)dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('soundpad',1);r.onupgradeneeded=()=>{r.result.createObjectStore('sounds',{keyPath:'id'});r.result.createObjectStore('kv')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return dbp}
+async function tx(store,mode,fn){try{const d=await db();return await new Promise((res,rej)=>{const t=d.transaction(store,mode);const r=fn(t.objectStore(store));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})}catch(e){console.warn(e)}}
+const saveSound=s=>tx('sounds','readwrite',st=>st.put({id:s.id,name:s.name,vol:s.vol,key:s.key,blob:s.blob,order:s.order}));
+const delSound=id=>tx('sounds','readwrite',st=>st.delete(id));
+let svT;const saveSettings=()=>{clearTimeout(svT);svT=setTimeout(()=>tx('kv','readwrite',st=>st.put(S,'settings')),200)};
+
+/* ---------- audio ---------- */
+const AC=window.AudioContext||window.webkitAudioContext;
+const ctxOut=new AC({latencyHint:'interactive'}),ctxMon=new AC({latencyHint:'interactive'});
+const outBus=ctxOut.createGain(),sfxOut=ctxOut.createGain(),micG=ctxOut.createGain(),monG=ctxMon.createGain();
+sfxOut.connect(outBus);micG.connect(outBus);monG.connect(ctxMon.destination);
+let fallbackEl=null;
+if(typeof ctxOut.setSinkId==='function')outBus.connect(ctxOut.destination);
+else{const d=ctxOut.createMediaStreamDestination();outBus.connect(d);fallbackEl=new Audio();fallbackEl.srcObject=d.stream}
+function applyGains(){sfxOut.gain.value=S.outVol/100;micG.gain.value=S.micOn?S.micVol/100:0;monG.gain.value=S.monOn?S.monVol/100:0}
+const resume=()=>{ctxOut.resume();ctxMon.resume();fallbackEl&&fallbackEl.play().catch(()=>{})};
+const labelOf=id=>(devs.find(d=>d.deviceId===id)||{}).label||'';
+let outOk=false;
+async function setOut(id){
+  try{if(fallbackEl){await fallbackEl.setSinkId(id||'');fallbackEl.play().catch(()=>{})}else await ctxOut.setSinkId(id||'');
+    outOk=!!id;note('#outNote',id?'Enviando para '+labelOf(id)+'.':'Saída padrão: os sons ainda não vão para o microfone.',id?'ok':'')}
+  catch(e){outOk=false;note('#outNote','Não consegui usar esse dispositivo ('+e.message+').','warn')}
+  status();
+}
+let micStream=null,micNode=null;
+async function setMic(){
+  if(micNode){micNode.disconnect();micNode=null}if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}
+  if(S.micOn){try{micStream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:S.micId?{exact:S.micId}:undefined,echoCancellation:false,noiseSuppression:true,autoGainControl:false}});micNode=ctxOut.createMediaStreamSource(micStream);micNode.connect(micG)}
+    catch(e){S.micOn=false;$('#micOn').checked=false;note('#micNote','Microfone bloqueado ('+e.message+').','warn')}}
+  applyGains();
+}
+
+/* ---------- devices & modes ---------- */
+const MODES={
+  vm:{out:[/voicemeeter aux input|vaio3/i,/voicemeeter input|voicemeeter vaio/i],mic:false,mon:false,text:'Sons vão para a faixa AUX do Voicemeeter. Sua voz e o fone ficam por conta dele.'},
+  cable:{out:[/cable input/i],mic:true,mon:true,text:'Sons e sua voz vão juntos pelo CABLE. No jogo use CABLE Output como microfone.'},
+  outro:{out:[],mic:false,mon:true,text:'Escolha manualmente a saída que vai para o seu microfone.'}
+};
+function pickOut(mode){const outs=devs.filter(d=>d.kind==='audiooutput'&&d.deviceId&&d.deviceId!=='default');for(const re of MODES[mode].out){const d=outs.find(x=>re.test(x.label));if(d)return d.deviceId}return ''}
+function setMode(mode,applyDefaults){
+  S.mode=mode;$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  $('#modeNote').textContent=MODES[mode].text;
+  if(applyDefaults){const id=pickOut(mode);if(id||mode!=='outro')S.outId=id;S.micOn=MODES[mode].mic;S.monOn=MODES[mode].mon;
+    $('#outSel').value=S.outId;$('#micOn').checked=S.micOn;$('#monOn').checked=S.monOn;setOut(S.outId);setMic();
+    if(mode!=='outro'&&!id)note('#outNote',mode==='vm'?'Não achei o Voicemeeter. Ele está instalado e aberto?':'Não achei o CABLE Input. O VB-Cable está instalado?','warn')}
+  $('#micNote').textContent=mode==='vm'?'Com Voicemeeter deixe desligado: sua voz já passa por ele.':'Mistura seu microfone real com os sons.';
+  saveSettings();
+}
+async function listDevices(){
+  try{devs=await navigator.mediaDevices.enumerateDevices()}catch(e){devs=[]}
+  const outs=devs.filter(d=>d.kind==='audiooutput'&&d.deviceId&&d.deviceId!=='default'),ins=devs.filter(d=>d.kind==='audioinput'&&d.deviceId&&d.deviceId!=='default');
+  const named=devs.some(d=>d.label);
+  fill('#outSel',[{deviceId:'',label:'Saída padrão do sistema'},...outs],S.outId);
+  fill('#micSel',[{deviceId:'',label:'Microfone padrão'},...ins],S.micId);
+  if(!named){showPerm();return setOut(S.outId)}
+  note('#permNote','','');
+  if(!S.mode){const m=devs.some(d=>/voicemeeter/i.test(d.label))?'vm':devs.some(d=>/cable (input|output)/i.test(d.label))?'cable':'outro';setMode(m,true)}
+  else{setMode(S.mode,false);if(!S.outId&&S.mode!=='outro'){S.outId=pickOut(S.mode);$('#outSel').value=S.outId}setOut(S.outId)}
+}
+function fill(sel,list,val){const el=$(sel);el.innerHTML='';for(const d of list){const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||'Dispositivo sem nome';el.append(o)}el.value=list.some(d=>d.deviceId===val)?val:''}
+async function askPerm(){try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());await listDevices();return true}catch(e){note('#permNote','Acesso aos dispositivos negado. Sem ele não consigo achar o Voicemeeter/VB-Cable.','warn');return false}}
+function showPerm(){const p=$('#permNote');p.className='note warn';p.textContent='Libere o acesso aos dispositivos de áudio para achar o Voicemeeter/VB-Cable. ';const b=document.createElement('button');b.className='link';b.textContent='Liberar acesso';b.onclick=askPerm;p.append(b)}
+function note(sel,t,cls){const n=$(sel);n.textContent=t;n.className='note '+(cls||'')}
+navigator.mediaDevices?.addEventListener?.('devicechange',listDevices);
+
+/* ---------- playback ---------- */
+async function decode(s){if(s.buf)return s.buf;const ab=await s.blob.arrayBuffer();s.buf=await ctxMon.decodeAudioData(ab);return s.buf}
+async function play(s){
+  resume();let buf;try{buf=await decode(s)}catch(e){setDur(s,'formato inválido');return}
+  if(!S.overlap)stopAll();else stop(s.id);
+  const srcs=[],gains=[];
+  for(const [ctx,dest] of [[ctxOut,sfxOut],[ctxMon,monG]]){const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=buf;g.gain.value=s.vol/100;src.connect(g).connect(dest);src.start();srcs.push(src);gains.push(g)}
+  const inst={srcs,gains,start:performance.now(),dur:buf.duration*1000};
+  srcs[0].onended=()=>{const l=playing.get(s.id);if(l){const i=l.indexOf(inst);if(i>=0)l.splice(i,1);if(!l.length)playing.delete(s.id)}paint()};
+  playing.set(s.id,[...(playing.get(s.id)||[]),inst]);
+  const el=grid.querySelector(`[data-id="${s.id}"]`);if(el){el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),90)}
+  paint();tick();
+}
+function stop(id){for(const i of playing.get(id)||[])i.srcs.forEach(x=>{try{x.onended=null;x.stop()}catch(e){}});playing.delete(id)}
+function stopAll(){for(const id of [...playing.keys()])stop(id);paint()}
+let raf=0;function tick(){cancelAnimationFrame(raf);const step=()=>{const now=performance.now();for(const el of grid.querySelectorAll('.pad')){const l=playing.get(el.dataset.id),f=el.querySelector('.fill');if(l&&l.length){const i=l[l.length-1];f.style.width=Math.min(100,(now-i.start)/i.dur*100)+'%'}else f.style.width='0'}if(playing.size)raf=requestAnimationFrame(step)};step()}
+function paint(){for(const el of grid.querySelectorAll('.pad')){const on=playing.has(el.dataset.id);el.classList.toggle('playing',on);const p=el.querySelector('.play');p.textContent=on?'■':'▶';p.setAttribute('aria-label',on?'Parar':'Tocar')}$('#lamp').classList.toggle('on',playing.size>0)}
+function setDur(s,t){const e=grid.querySelector(`[data-id="${s.id}"] .dur`);if(e)e.textContent=t}
+
+/* ---------- keys ---------- */
+const VK={Space:32,Enter:13,Tab:9,ArrowLeft:37,ArrowUp:38,ArrowRight:39,ArrowDown:40,Home:36,End:35,PageUp:33,PageDown:34,Insert:45,Delete:46,Minus:189,Equal:187,Comma:188,Period:190,Slash:191,Semicolon:186,Quote:222,BracketLeft:219,BracketRight:221,Backslash:220,Backquote:192,IntlBackslash:226,NumpadAdd:107,NumpadSubtract:109,NumpadMultiply:106,NumpadDivide:111,NumpadDecimal:110,NumpadEnter:13,Pause:19};
+function vkOf(code){let m;if(m=code.match(/^Key([A-Z])$/))return m[1].charCodeAt(0);if(m=code.match(/^Digit(\d)$/))return 48+ +m[1];if(m=code.match(/^Numpad(\d)$/))return 96+ +m[1];if(m=code.match(/^F(\d{1,2})$/))return 111+ +m[1];return VK[code]||0}
+const NAMES={Space:'Espaço',ArrowLeft:'←',ArrowUp:'↑',ArrowRight:'→',ArrowDown:'↓',NumpadAdd:'Num +',NumpadSubtract:'Num -',NumpadMultiply:'Num *',NumpadDivide:'Num /',NumpadDecimal:'Num ,',NumpadEnter:'Num Enter',Minus:'-',Equal:'=',Comma:',',Period:'.',Slash:';',Semicolon:'Ç',Quote:'~',BracketLeft:'´',BracketRight:'[',Backslash:']',Backquote:"'",IntlBackslash:'\\',IntlRo:'/'};
+function keyName(code){let m;if(m=code.match(/^Key([A-Z])$/))return m[1];if(m=code.match(/^Digit(\d)$/))return m[1];if(m=code.match(/^Numpad(\d)$/))return 'Num '+m[1];return NAMES[code]||code}
+const ACC={Space:'Space',ArrowLeft:'Left',ArrowUp:'Up',ArrowRight:'Right',ArrowDown:'Down',NumpadAdd:'numadd',NumpadSubtract:'numsub',NumpadMultiply:'nummult',NumpadDivide:'numdiv',NumpadDecimal:'numdec',Home:'Home',End:'End',PageUp:'PageUp',PageDown:'PageDown',Insert:'Insert',Delete:'Delete'};
+function accPart(code){let m;if(m=code.match(/^Key([A-Z])$/))return m[1];if(m=code.match(/^Digit(\d)$/))return m[1];if(m=code.match(/^Numpad(\d)$/))return 'num'+m[1];if(/^F\d{1,2}$/.test(code))return code;return ACC[code]||null}
+function makeKey(e){const vk=vkOf(e.code)?(e.keyCode||vkOf(e.code)):(e.code==='IntlRo'?193:0);if(!vk)return null;
+  const mods=(e.altKey?1:0)|(e.ctrlKey?2:0)|(e.shiftKey?4:0)|(e.metaKey?8:0);
+  const ml=[e.ctrlKey&&'Ctrl',e.altKey&&'Alt',e.shiftKey&&'Shift',e.metaKey&&'Win'].filter(Boolean);
+  const ap=accPart(e.code),am=[e.ctrlKey&&'Ctrl',e.altKey&&'Alt',e.shiftKey&&'Shift',e.metaKey&&'Super'].filter(Boolean);
+  return {code:e.code,ctrl:e.ctrlKey,alt:e.altKey,shift:e.shiftKey,meta:e.metaKey,vk,mods,label:[...ml,keyName(e.code)].join('+'),accel:ap&&am.length>=2?[...am,ap].join('+'):null}}
+const same=(k,e)=>k&&k.code===e.code&&!!k.ctrl===e.ctrlKey&&!!k.alt===e.altKey&&!!k.shift===e.shiftKey&&!!k.meta===e.metaKey;
+const MODK=/^(Control|Alt|Shift|Meta|OS)(Left|Right)$/;
+function startRecording(id){recording=id;suspendGlobals();render();if(id==='stop')$('#stopKeyLbl').textContent='Pressione…'}
+addEventListener('keydown',e=>{
+  if(recording){if(MODK.test(e.code))return;e.preventDefault();e.stopPropagation();const r=recording;recording=null;
+    if(e.code!=='Escape'){const k=e.code==='Backspace'?null:makeKey(e);
+      if(e.code==='Backspace'||k){for(const o of sounds)if(k&&o.id!==r&&o.key&&o.key.label===k.label){o.key=null;saveSound(o)}
+        if(k&&r!=='stop'&&S.stopKey&&S.stopKey.label===k.label)S.stopKey=null;
+        if(r==='stop'){S.stopKey=k;saveSettings()}else{const s=sounds.find(x=>x.id===r);if(s){s.key=k;saveSound(s)}}}}
+    render();syncGlobals();return}
+  if(e.target.closest('input:not([type=range]):not([type=checkbox]),textarea,select,dialog[open]'))return;
+  if(e.repeat)return;
+  if(same(S.stopKey,e)&&!globals.has('__stop')){e.preventDefault();stopAll();return}
+  const s=sounds.find(x=>same(x.key,e));if(s&&!globals.has(s.id)){e.preventDefault();play(s)}
+},true);
+
+/* ---------- global hotkeys: local helper (.bat) or Claude desktop app ---------- */
+let gsQ=Promise.resolve();
+function bindList(){const l=sounds.filter(s=>s.key).map(s=>[s.id,s.key]);if(S.stopKey)l.push(['__stop',S.stopKey]);return l}
+function suspendGlobals(){gsQ=gsQ.then(async()=>{globals=new Set();
+  if(helper.on){try{await fetch('/api/binds',{method:'POST',body:''})}catch(e){}}
+  else if(desktop&&desktop.globalShortcut){try{await desktop.globalShortcut.unregisterAll()}catch(e){}}})}
+function syncGlobals(){gsQ=gsQ.then(async()=>{
+  if(helper.on){
+    const body=bindList().map(([id,k])=>`${id}|${k.vk||vkOf(k.code)}|${k.mods!=null?k.mods:(k.alt?1:0)|(k.ctrl?2:0)|(k.shift?4:0)|(k.meta?8:0)}`).join('\n');
+    try{const r=await fetch('/api/binds',{method:'POST',body});globals=new Set((await r.text()).split('\n').filter(Boolean))}catch(e){globals=new Set()}
+  }else if(desktop&&desktop.globalShortcut){
+    let st='unavailable';try{st=await desktop.permissions.state('shortcuts')}catch(e){}
+    if(st==='granted'){try{await desktop.globalShortcut.unregisterAll()}catch(e){}globals=new Set();
+      for(const [id,k] of bindList())if(k.accel){try{if(await desktop.globalShortcut.register(k.accel,()=>onGlobal(id)))globals.add(id)}catch(e){}}}
+  }
+  render();status();
+})}
+function onGlobal(id){if(recording)return;if(id==='__stop')return stopAll();const s=sounds.find(x=>x.id===id);if(s)play(s)}
+async function pollLoop(){
+  for(;;){try{const r=await fetch('/api/poll',{cache:'no-store'});if(!r.ok)throw 0;const t=await r.text();if(!helper.on){helper.on=true;syncGlobals()}helper.fails=0;for(const id of t.split('\n').filter(Boolean))onGlobal(id)}
+    catch(e){helper.fails++;if(helper.fails>=3&&helper.on){helper.on=false;globals=new Set();render();status()}await new Promise(r=>setTimeout(r,1500))}}
+}
+async function detectHelper(){try{const r=await fetch('/api/ping',{cache:'no-store'});if(r.ok&&(await r.text()).trim()==='ok'){helper.on=true;pollLoop();return true}}catch(e){}return false}
+
+/* ---------- status ---------- */
+function status(){
+  const o=$('#sOut'),d=$('#dOut');o.textContent=outOk?'Saída: '+labelOf(S.outId):'Saída: padrão do sistema';d.className='dot '+(outOk?'ok':'warn');
+  const k=$('#sKeys'),dk=$('#dKeys'),n=bindList().length;
+  if(helper.on||(desktop&&desktop.globalShortcut)){k.textContent=`Atalhos globais: ${globals.size} de ${n} ativos`;dk.className='dot '+(n&&globals.size<n?'warn':'ok')}
+  else{k.textContent='Atalhos só com a janela em foco';dk.className='dot'}
+  $('#sCount').textContent=sounds.length+(sounds.length===1?' som':' sons');
+}
+
+/* ---------- render ---------- */
+const fmt=sec=>isFinite(sec)?Math.floor(sec/60)+':'+String(Math.round(sec%60)).padStart(2,'0'):'';
+function render(){
+  grid.innerHTML='';$('#empty').hidden=sounds.length>0;
+  const list=sounds.filter(s=>!query||s.name.toLowerCase().includes(query));
+  const anyGlobal=helper.on||(desktop&&desktop.globalShortcut);
+  for(const s of list){
+    const el=document.createElement('div');el.className='pad';el.dataset.id=s.id;
+    el.innerHTML=`<div class="glow"></div><div class="fill"></div>
+      <div class="top"><button class="play" aria-label="Tocar">▶</button><input class="pname" aria-label="Nome do som"></div>
+      <div class="meta"><button class="kb"></button><span class="tg"></span><span class="dur"></span></div>
+      <div class="vol"><span>Vol</span><input type="range" min="0" max="200" aria-label="Volume do som"><output></output><button class="del" aria-label="Remover som">✕</button></div>`;
+    const nm=el.querySelector('.pname');nm.value=s.name;nm.title=s.name;
+    nm.onchange=()=>{s.name=nm.value.trim()||s.name;saveSound(s)};nm.onkeydown=e=>{if(e.key==='Enter')nm.blur()};
+    el.querySelector('.play').onclick=()=>playing.has(s.id)?(stop(s.id),paint()):play(s);
+    const r=el.querySelector('input[type=range]'),o=el.querySelector('output');r.value=s.vol;o.textContent=s.vol+'%';
+    r.oninput=()=>{s.vol=+r.value;o.textContent=s.vol+'%';for(const i of playing.get(s.id)||[])i.gains.forEach(g=>g.gain.value=s.vol/100)};r.onchange=()=>saveSound(s);
+    const kb=el.querySelector('.kb');
+    if(recording===s.id){kb.textContent='Pressione uma tecla…';kb.classList.add('rec')}else if(s.key)kb.textContent=s.key.label;else{kb.textContent='+ Atalho';kb.classList.add('unset')}
+    kb.title='Definir atalho';kb.onclick=()=>startRecording(s.id);
+    const tg=el.querySelector('.tg');
+    if(s.key&&globals.has(s.id)){tg.className='tag g';tg.textContent='global'}
+    else if(s.key&&helper.on&&recording==null){tg.className='tag w';tg.textContent='em uso por outro app';tg.title='Outro programa já usa essa tecla. Escolha outra.'}
+    else if(s.key&&anyGlobal&&!s.key.accel&&!helper.on){tg.className='tag w';tg.textContent='só em foco';tg.title='Use duas modificadoras + tecla, ex.: Ctrl+Shift+1'}
+    el.querySelector('.dur').textContent=s.buf?fmt(s.buf.duration):'';
+    const d=el.querySelector('.del');d.onclick=()=>{if(!d.classList.contains('confirm')){d.classList.add('confirm');d.textContent='Remover?';setTimeout(()=>{d.classList.remove('confirm');d.textContent='✕'},3000);return}
+      stop(s.id);sounds=sounds.filter(x=>x!==s);delSound(s.id);render();syncGlobals()};
+    grid.append(el);
+  }
+  if(sounds.length){const drop=document.createElement('button');drop.className='drop';drop.innerHTML='<span><b>+</b>Arraste áudios aqui<br>ou clique para escolher</span>';drop.onclick=()=>fileIn.click();grid.append(drop)}
+  $('#stopKeyLbl').textContent=recording==='stop'?'Pressione…':S.stopKey?S.stopKey.label:'';
+  paint();if(playing.size)tick();status();
+  for(const s of list)if(!s.buf)decode(s).then(()=>setDur(s,fmt(s.buf.duration))).catch(()=>setDur(s,'formato inválido'));
+}
+
+/* ---------- files ---------- */
+async function addFiles(files){
+  let n=sounds.reduce((m,s)=>Math.max(m,s.order||0),0);
+  for(const f of files){if(!/^audio\//.test(f.type)&&!/\.(mp3|wav|ogg|m4a|aac|flac|webm|opus)$/i.test(f.name))continue;
+    const s={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2)),name:f.name.replace(/\.[^.]+$/,''),vol:100,key:null,blob:f,order:++n};
+    sounds.push(s);await saveSound(s)}
+  render();
+}
+$('#addBtn').onclick=$('#emptyAdd').onclick=()=>fileIn.click();
+fileIn.onchange=()=>{addFiles([...fileIn.files]);fileIn.value=''};
+addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('dragging')});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('dragging')});
+addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('dragging');addFiles([...e.dataTransfer.files])});
+
+/* ---------- controls ---------- */
+function bindRange(id){const r=$('#'+id),o=$('#'+id+'O');r.value=S[id];o.textContent=S[id]+'%';r.oninput=()=>{S[id]=+r.value;o.textContent=S[id]+'%';applyGains();saveSettings()}}
+$('#q').oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
+$('#stopAll').onclick=stopAll;
+$('#stopAll').oncontextmenu=e=>{e.preventDefault();startRecording('stop')};
+$$('.seg button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode,true));
+$('#outSel').onchange=e=>{S.outId=e.target.value;saveSettings();setOut(S.outId)};
+$('#micSel').onchange=e=>{S.micId=e.target.value;saveSettings();setMic()};
+$('#micOn').onchange=e=>{S.micOn=e.target.checked;saveSettings();resume();setMic()};
+$('#monOn').onchange=e=>{S.monOn=e.target.checked;saveSettings();applyGains()};
+$('#overlap').onchange=e=>{S.overlap=e.target.checked;saveSettings()};
+addEventListener('pointerdown',resume);
+
+/* ---------- dialogs ---------- */
+$$('[data-open]').forEach(b=>b.onclick=()=>{const d=$('#'+b.dataset.open);if(d.id==='fb')buildFb();d.showModal()});
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+$$('[data-tab]').forEach(b=>b.onclick=()=>{$$('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab)});
+let stars=0;const sw=$('#stars');for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent=i;b.setAttribute('aria-label','Nota '+i);b.onclick=()=>{stars=i;[...sw.children].forEach((c,j)=>c.classList.toggle('on',j<i));buildFb()};sw.append(b)}
+['#fbName','#fbText'].forEach(s=>$(s).oninput=buildFb);$('#fbChecks').onchange=buildFb;
+function buildFb(){
+  const ok=$$('#fbChecks input').map(c=>(c.checked?'[x] ':'[ ] ')+c.value);
+  const virt=devs.filter(d=>/voicemeeter|cable/i.test(d.label)).map(d=>d.label);
+  const t=['SOUNDLUDU — FEEDBACK (v'+VERSION+')','Testador: '+($('#fbName').value.trim()||'—'),'Nota: '+(stars?stars+'/5':'—'),'Configuração: '+({vm:'Voicemeeter',cable:'VB-Cable',outro:'Outro'}[S.mode]||'—'),'',
+    'O que funcionou:',...ok,'','Comentários:',$('#fbText').value.trim()||'—','',
+    '--- Diagnóstico ---','Navegador: '+navigator.userAgent.replace(/^Mozilla\/5\.0 /,''),'Modo: '+(helper.on?'app .bat (atalhos globais)':desktop&&desktop.globalShortcut?'app Claude':'navegador'),
+    'Saída: '+(labelOf(S.outId)||'padrão'),'Dispositivos virtuais: '+(virt.join(' | ')||'nenhum encontrado'),
+    'Mixar microfone: '+(S.micOn?'sim':'não')+' · Monitor: '+(S.monOn?'sim':'não'),'Atalhos: '+globals.size+' globais de '+bindList().length,'Sons carregados: '+sounds.length].join('\n');
+  $('#fbOut').value=t;return t}
+$('#fbCopy').onclick=async()=>{const t=buildFb();try{await navigator.clipboard.writeText(t);$('#fbMsg').textContent='Copiado! Cole no Discord/WhatsApp.'}catch(e){const o=$('#fbOut');o.focus();o.select();$('#fbMsg').textContent='Selecionei o texto: aperte Ctrl+C.'}};
+$('#fbSave').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildFb()],{type:'text/plain'}));a.download='feedback-soundludu.txt';document.body.append(a);a.click();a.remove();$('#fbMsg').textContent='Se nada baixou, use Copiar.'};
+
+/* ---------- icon ---------- */
+function drawIcon(){return new Promise(res=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(img,0,0,256,256);res(c.toDataURL('image/png'))};img.onerror=()=>res(null);img.src=document.querySelector('link[rel=icon]').href})}
+
+/* ---------- updates (app .bat) ---------- */
+const newer=(a,b)=>{const x=String(a).split('.').map(n=>parseInt(n)||0),y=String(b).split('.').map(n=>parseInt(n)||0);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
+let updInfo=null,updSkip='';
+async function checkUpdate(){
+  if(!helper.on)return;
+  try{const r=await fetch('/api/update/check',{cache:'no-store'});if(!r.ok)return;const j=JSON.parse(await r.text());
+    if(j&&j.version&&newer(j.version,VERSION)&&j.version!==updSkip){updInfo=j;$('#updTitle').textContent='Nova versão '+j.version+' disponível (você tem a '+VERSION+')';$('#updNotes').textContent=j.notes||'';$('#upd').hidden=false}}catch(e){}
+}
+$('#updLater').onclick=()=>{updSkip=updInfo&&updInfo.version;$('#upd').hidden=true};
+$('#updGo').onclick=async()=>{
+  const go=$('#updGo');go.disabled=true;$('#updLater').hidden=true;go.textContent='Baixando…';
+  let t='';try{const r=await fetch('/api/update/apply',{method:'POST'});t=(await r.text()).trim()}catch(e){t='erro: '+e.message}
+  if(t!=='ok'){go.disabled=false;go.textContent='Tentar de novo';$('#updLater').hidden=false;$('#updNotes').textContent='Não deu certo: '+t;return}
+  stopAll();go.textContent='Reiniciando…';$('#updNotes').textContent='Seus sons e atalhos continuam salvos.';
+  const t0=Date.now();await new Promise(r=>setTimeout(r,2500));
+  for(;;){try{const r=await fetch('/api/ping',{cache:'no-store'});if(r.ok){location.reload();return}}catch(e){}if(Date.now()-t0>60000){$('#updNotes').textContent='Demorou demais. Feche e abra o SoundLudu pelo atalho.';return}await new Promise(r=>setTimeout(r,800))}
+};
+
+/* ---------- boot ---------- */
+(async()=>{
+  const saved=await tx('kv','readonly',st=>st.get('settings'));if(saved)Object.assign(S,saved);
+  const rows=await tx('sounds','readonly',st=>st.getAll());if(rows)sounds=rows.sort((a,b)=>(a.order||0)-(b.order||0));
+  ['outVol','micVol','monVol'].forEach(bindRange);
+  $('#monOn').checked=S.monOn;$('#overlap').checked=S.overlap;$('#micOn').checked=S.micOn;
+  if(S.mode)setMode(S.mode,false);
+  applyGains();render();
+  const h=await detectHelper();
+  await listDevices();
+  if(h&&!devs.some(d=>d.label))await askPerm();
+  if(S.micOn)setMic();
+  if(h){syncGlobals();checkUpdate();setInterval(checkUpdate,30*60*1000)}
+  if(!sounds.length&&!saved)$('#help').showModal();
+})();
+(async()=>{
+  if(!window.claude||!claude.use)return;
+  desktop=await claude.use('desktop').catch(()=>null);
+  if(desktop&&desktop.globalShortcut&&desktop.window){drawIcon().then(u=>u&&desktop.app.dock.setIcon(u)).catch(()=>{});
+    let st='unavailable';try{st=await desktop.permissions.state('shortcuts')}catch(e){}
+    if(st==='prompt'){const b=document.createElement('button');b.textContent='Ativar atalhos globais';b.className='red';b.onclick=async()=>{try{await desktop.permissions.request(['shortcuts'])}catch(e){}b.remove();syncGlobals()};$('footer .sp').after(b)}
+    syncGlobals();
+  }
+})();
+}
+</script>
+</body>
+</html>
